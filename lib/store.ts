@@ -20,7 +20,7 @@ export type BlockList = 'plan' | 'actual' | 'records' | 'dayplan';
 const demo = () => ({ events: [...EVENTS], plan: [...PLAN], actual: [...ACTUAL], records: [...RECORDS],
   dayplan: DAY_PLAN.map(([s, e, l, c]) => [s, e, l, c] as Block),
   todos: [...TODOS],
-  actions: ACTIONS.filter((a) => a.id !== 'a9'),
+  actions: [...ACTIONS],
   ledger: demoLedger(),
   recurring: [...RECURRING],
   // 예시 일기에는 영역마다 예시 점수를 붙여 둬요 (시간의 방향 예시)

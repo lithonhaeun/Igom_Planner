@@ -30,7 +30,7 @@ export default function DiaryPage() {
   // 홈의 일기 칸에서 누르고 들어오면 그 날을 열어요 (/diary?date=2026-12-08)
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
-    const k = q.get('date') ?? (q.get('day') ? `2026-12-${String(q.get('day')).padStart(2, '0')}` : null);
+    const k = q.get('date') ?? (q.get('day') ? `${todayKey.slice(0, 8)}${String(q.get('day')).padStart(2, '0')}` : null);
     if (k && /^\d{4}-\d{2}-\d{2}$/.test(k)) {
       setSel(k);
       const d = toDate(k);

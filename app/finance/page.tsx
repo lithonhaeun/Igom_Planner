@@ -20,7 +20,7 @@ export default function FinancePage() {
   const [picked, setPicked] = useState<Ledger | null>(null);
   const [editing, setEditing] = useState<{ r: Recurring; isNew: boolean } | null>(null);
 
-  // 예시 모드에서는 예시 기준일(12월 21일)이 든 달, 내 계정이면 이번 달
+  // 이번 달
   const cur = monthOf(TODAY.getFullYear(), TODAY.getMonth());
   const months = lastMonths(cur);
   const prev = months[months.length - 2];

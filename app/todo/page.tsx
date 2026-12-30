@@ -9,7 +9,6 @@ import { TODAY, type Todo } from '@/lib/data';
 import { addTodo, toggleTodo, useStore } from '@/lib/store';
 import { addDays, koDay, ymd } from '@/lib/util';
 
-const TABS = ['모두', '오늘', '토익', '할 일', '공부'];
 // 오늘과 며칠 차이인지: 내일 · 모레 · 3일 뒤 · 17일 지남
 const gap = (key: string) => {
   const [y, m, d] = key.split('-').map(Number);
@@ -25,6 +24,9 @@ const dayLabel = (key: string) => {
 export default function TodoPage() {
   const { todos } = useStore();
   const [tab, setTab] = useState('모두');
+  // 분류 탭은 내 할일에 있는 분류로 만들어요 (일정에서 온 것은 빼고)
+  const tags = [...new Set(todos.filter((t) => !t.isEvent).flatMap((t) => t.tag.split(',').map((x) => x.trim())).filter(Boolean))].slice(0, 6);
+  const TABS = ['모두', '오늘', ...tags];
   const [picked, setPicked] = useState<Todo | null>(null);
   const [adding, setAdding] = useState('');
   const todayKey = ymd(TODAY);
