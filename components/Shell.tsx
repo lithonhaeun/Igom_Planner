@@ -3,7 +3,7 @@
 import { usePathname } from 'next/navigation';
 import { createContext, useContext, useEffect, useState } from 'react';
 import TabBar from './TabBar';
-import { startSession } from '@/lib/store';
+import { startSession, useStore } from '@/lib/store';
 
 // 홈·캘린더에서는 펼친 상태, 나머지 페이지에서는 접힌 상태로 시작
 const OPEN_BY_DEFAULT = ['/', '/calendar'];
@@ -15,6 +15,7 @@ export const useSide = () => useContext(Ctx);
 export default function Shell({ children }: { children: React.ReactNode }) {
   const path = usePathname() || '/';
   const [open, setOpen] = useState(false);
+  const { booting } = useStore();
   const [mobile, setMobile] = useState<boolean | null>(null); // 화면 크기를 확인하기 전에는 null
 
   useEffect(() => {
@@ -57,7 +58,16 @@ export default function Shell({ children }: { children: React.ReactNode }) {
     <Ctx.Provider value={{ open, setOpen }}>
       <div className="app">
         <div className="app-main">
-          <main className="app-content">{children}</main>
+          <main className="app-content">
+            {booting ? (
+              <div className="boot" role="status" aria-live="polite">
+                <span className="boot-spin" />
+                불러오는 중…
+              </div>
+            ) : (
+              children
+            )}
+          </main>
         </div>
         <TabBar />
       </div>

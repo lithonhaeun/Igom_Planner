@@ -8,7 +8,7 @@ import { useSyncExternalStore } from 'react';
 import { ACTIONS, ACTUAL, DAY_PLAN, DDAYS, DIARY, EVENTS, PLAN, RECORDS, RECURRING, STUDY, TODOS, type Action, type Recurring, type Block, type CalEvent, type DDay, type Diary, type Goal, type Ledger, type StudyLog, type Todo } from './data';
 import { demoLedger } from './catDetail';
 
-type State = { events: CalEvent[]; plan: Block[]; actual: Block[]; records: Block[]; dayplan: Block[]; todos: Todo[]; actions: Action[]; ledger: Ledger[]; diary: Diary[]; ddays: DDay[]; goals: Record<string, Goal[]>; study: StudyLog[]; profile: Profile; recurring: Recurring[]; auth: Auth; save: Save };
+type State = { events: CalEvent[]; plan: Block[]; actual: Block[]; records: Block[]; dayplan: Block[]; todos: Todo[]; actions: Action[]; ledger: Ledger[]; diary: Diary[]; ddays: DDay[]; goals: Record<string, Goal[]>; study: StudyLog[]; profile: Profile; recurring: Recurring[]; auth: Auth; save: Save; booting?: boolean };
 /** 사람마다 다른 설정 (GitHub 아이디 등) */
 export type Profile = { github?: string };
 /** Google 로그인 상태 (누구인지 알아보는 데만 써요) */
@@ -30,7 +30,8 @@ const demo = () => ({ events: [...EVENTS], plan: [...PLAN], actual: [...ACTUAL],
   study: [...STUDY],
   profile: {} as Profile,
 });
-let state: State = { ...demo(), auth: { loggedIn: false, checking: true }, save: { mode: 'demo' } };
+// 처음엔 '불러오는 중'(booting) — 로그인 확인과 내 데이터 받기가 끝날 때까지 예시가 잠깐 보이지 않게 화면을 가려요
+let state: State = { ...demo(), auth: { loggedIn: false, checking: true }, save: { mode: 'demo' }, booting: true };
 const subs = new Set<() => void>();
 const set = (next: Partial<State>) => {
   state = { ...state, ...next };
@@ -63,6 +64,13 @@ export function deleteEvent(id: string) {
 /* ---------- 로그인 ---------- */
 /** 앱을 열 때 한 번: 로그인돼 있으면 계정 데이터를 받아와요 */
 export async function startSession() {
+  try {
+    await startSessionOnce();
+  } finally {
+    if (state.booting) set({ booting: false });
+  }
+}
+async function startSessionOnce() {
   const st = await fetch('/api/auth/status', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({ loggedIn: false, reason: 'network' }));
   if (!st.loggedIn) {
     const why: Record<string, string | undefined> = {
