@@ -44,22 +44,6 @@ Claude가 넣은 건 플래너에 30초 안에 보여요. 일정 고치기, 지�
 
 <p align="center"><img src="docs/mobile.png" width="300" alt="휴대폰 화면"></p>
 
-## 시작하기
-
-1. **로그인:** [이곰플래너](https://igom-planner-app.vercel.app/account)에서 **Google로 로그인**해요. Google 계정은 누구인지 알아보는 데만 써요. 캘린더나 메일은 보지 않아요.
-2. **연결 키 만들기:** 계정 화면에서 **연결 키 만들기**를 눌러요.
-3. **Claude에 연결:** Claude → 설정 → 커넥터 → **커스텀 커넥터 추가**
-   - 이름: `이곰플래너`
-   - 서버 URL: `https://igom-planner-app.vercel.app/api/mcp`
-   - 로그인 방법 **API 키**에 연결 키(`igom_…`)를 넣어요
-4. 이제 Claude에게 말하면 돼요!
-
-📱 휴대폰에서는 앱처럼 설치할 수 있어요.
-- **아이폰:** Safari로 열기 → 공유 → **홈 화면에 추가**
-- **갤럭시:** Chrome으로 열기 → ⋮ → **앱 설치**
-
-![재무 화면](docs/finance.png)
-
 ---
 
 ## 만든 것들
